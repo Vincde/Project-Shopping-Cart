@@ -1,5 +1,6 @@
 import { useEffect } from "react"
 import { useState } from "react";
+import styles from './Popup.module.css';
 
 export default function Popup({ setPopup }){
 
@@ -21,9 +22,9 @@ export default function Popup({ setPopup }){
 
 
     return(
-        <div>
-            Il prodotto è stato aggiunto al carrello!
-            <p></p>
+        <div className={styles.popup}>
+            <p>Il prodotto è stato aggiunto al carrello!</p>
+            <div className={styles.progressBar}></div>
         </div>
     )
 }
