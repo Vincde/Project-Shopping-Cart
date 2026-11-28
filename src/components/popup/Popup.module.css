@@ -1,7 +1,7 @@
 .popup {
   max-width: 400px;
-  position:fixed;
   padding:20px;
+  margin: 0 auto;
 }
 
 .popup > p{
@@ -13,7 +13,7 @@
 .progressBar {
   border:2px solid var(--accent);
   transform-origin: left;
-  animation: shrink 4.5s linear forwards;
+  animation: shrink 5s linear forwards;
 }
 
 @keyframes shrink {
