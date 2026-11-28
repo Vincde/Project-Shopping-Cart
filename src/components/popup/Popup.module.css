@@ -8,12 +8,18 @@
 
 .popupButton{
     display: block;
-    border-radius: 50%;
+    border-radius: 10px;
     padding:4px;
-    background-color: var(--primary);
+    background-color: var(--background);
     border:2px solid gray;
-    color:white;
+    box-shadow: 0px 0px 5px gray;
+    color:var(--text);
     margin: 0 20px 0 auto;
+    transition: 0.2s ease;
+}
+
+.popupButton:hover{
+    transform: translateY(-1px) scale(1.05);
 }
 
 .progressBar {
