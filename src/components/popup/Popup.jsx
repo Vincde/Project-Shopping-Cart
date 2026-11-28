@@ -23,6 +23,7 @@ export default function Popup({ setPopup }){
 
     return(
         <div className={styles.popup}>
+            <button className={styles.popupButton}>X</button>
             <p>Il prodotto è stato aggiunto al carrello!</p>
             <div className={styles.progressBar}></div>
         </div>
