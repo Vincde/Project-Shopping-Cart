@@ -13,6 +13,27 @@ function App() {
 
   const {items, error, loading} = useItemsFetching();
   const {cart, setCart, handleAddItemToCart, handleChangeCart, changeCheck} = useCart();
+  let homeArray = randomizeHomeArray();
+  
+
+  function randomizeHomeArray() {
+    let homeArray = [];
+    let exclude = [];
+    if(items){
+      for(let i = 1; i <= 6; i++){
+        let random = Math.floor(Math.random() * 20) + 1;
+        while(exclude.includes(random)){
+          random = Math.floor(Math.random() * 20) + 1;
+        }
+        exclude.push(random);
+        const elem = items.find((el) => el.id === random);
+        homeArray.push({...elem});
+      }
+      console.log(homeArray)
+      return homeArray;
+    }
+    return [];
+  }
 
  return(
   <div>
@@ -22,7 +43,7 @@ function App() {
       ) : error ? (
         <p>A network error was encountered</p>
       ) : location === "home" ? (
-        <Home items={ items } handleAddItemToCart={handleAddItemToCart}></Home>
+        <Home items={ homeArray } handleAddItemToCart={handleAddItemToCart}></Home>
       ) : location === "cart" ? (
         <Cart cart={ cart } handleChangeCart={handleChangeCart} changeCheck={changeCheck}></Cart>
       ) : location === "checkout" ? (
