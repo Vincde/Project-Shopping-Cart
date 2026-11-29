@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import styles from './shop.module.css';
+import Popup from '../popup/Popup';
 
 export default function Shop({items, handleAddItemToCart}){
     const [selectedItem, setSelectedItem] = useState(null);
     const [numberOfItem, setNumberOfItem] = useState(1); 
     const [numberError, setNumberError] = useState(false);
+    const [popup, setPopup] = useState({status: false, popupKey: 0});
     let selectedElement = null;
     selectedItem !== null ? selectedElement = items.find(el => el.id === selectedItem) : selectedElement = null; 
 
@@ -17,12 +19,14 @@ export default function Shop({items, handleAddItemToCart}){
             handleAddItemToCart(selectedElement, numberOfItem);
             setNumberError(false);
             setNumberOfItem(1);
+            setPopup((prev) => ({status: true, popupKey: prev.popupKey + 1 }));
         }
         
     }
 
     return(
         <div className={styles.shopComponent}>
+            {popup.status === true ? (<Popup key={popup.popupKey} setPopup={setPopup}></Popup>) : (null)}
             {selectedElement !== null ? (
                 <>
                     <div className={styles.detailSection}>
