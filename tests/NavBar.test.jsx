@@ -13,6 +13,19 @@ const mockFetch = vi.hoisted(() => ({
         useItemsFetching: mockFetch.useItemsFetching,
     }));
 
+    vi.mock("./components/randomizeHomeArray", () => ({
+        randomizeHomeArray: vi.fn(() => [
+        { items: [{id: 1,
+                    title: "hello", 
+                    description: "aaa", 
+                    image: "#", 
+                    price: "3.15", 
+                    rating: {rate: 4.5}}],
+                error: false,
+                loading: false, },
+        ]),
+    }));
+
     describe("Navigation bar", () => {
     
     it("links are present in the page",async () => {

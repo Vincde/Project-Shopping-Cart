@@ -13,6 +13,19 @@ import { createMemoryRouter, RouterProvider } from "react-router";
         useItemsFetching: mockFetch.useItemsFetching,
     }));
 
+    vi.mock("./components/randomizeHomeArray", () => ({
+        randomizeHomeArray: vi.fn(() => [
+        { items: [{id: 1,
+                    title: "hello", 
+                    description: "aaa", 
+                    image: "#", 
+                    price: "3.15", 
+                    rating: {rate: 4.5}}],
+                error: false,
+                loading: false, },
+        ]),
+    }));
+
 
 
 

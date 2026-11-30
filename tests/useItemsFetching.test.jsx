@@ -10,6 +10,19 @@ import { render, screen } from "@testing-library/react";
   vi.mock('./../src/components/useItemsFetching', () => ({
         useItemsFetching: mockFetch.useItemsFetching,
     }));
+
+    vi.mock("./components/randomizeHomeArray", () => ({
+        randomizeHomeArray: vi.fn(() => [
+        { items: [{id: 1,
+                    title: "hello", 
+                    description: "aaa", 
+                    image: "#", 
+                    price: "3.15", 
+                    rating: {rate: 4.5}}],
+                error: false,
+                loading: false, },
+        ]),
+    }));
         
 
 

@@ -7,33 +7,21 @@ import Cart from "./components/cart/Cart";
 import Checkout from "./components/checkout/Checkout";
 import useCart from "./components/useCart";
 import Shop from "./components/shop/Shop";
+import randomizeHomeArray from "./components/randomizeHomeArray";
+import { useMemo } from "react";
 
 function App() {
   const { location } = useParams();
 
   const {items, error, loading} = useItemsFetching();
   const {cart, setCart, handleAddItemToCart, handleChangeCart, changeCheck} = useCart();
-  let homeArray = randomizeHomeArray();
+  
+  
+  let homeArray = useMemo(() => {
+    return randomizeHomeArray(items);
+  }, [items]);
   
 
-  function randomizeHomeArray() {
-    let homeArray = [];
-    let exclude = [];
-    if(items){
-      for(let i = 1; i <= 6; i++){
-        let random = Math.floor(Math.random() * 20) + 1;
-        while(exclude.includes(random)){
-          random = Math.floor(Math.random() * 20) + 1;
-        }
-        exclude.push(random);
-        const elem = items.find((el) => el.id === random);
-        homeArray.push({...elem});
-      }
-      console.log(homeArray)
-      return homeArray;
-    }
-    return [];
-  }
 
  return(
   <div>

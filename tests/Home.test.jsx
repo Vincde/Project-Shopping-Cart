@@ -21,6 +21,19 @@ import Home from "../src/components/home/Home";
         }
     ];
 
+    vi.mock("./components/randomizeHomeArray", () => ({
+        randomizeHomeArray: vi.fn(() => [
+        { items: [{id: 1,
+                    title: "hello", 
+                    description: "aaa", 
+                    image: "#", 
+                    price: "3.15", 
+                    rating: {rate: 4.5}}],
+                error: false,
+                loading: false, },
+        ]),
+    }));
+
 
     describe("Home Page", () => {
 
