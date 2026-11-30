@@ -7,7 +7,7 @@ import Cart from "./components/cart/Cart";
 import Checkout from "./components/checkout/Checkout";
 import useCart from "./components/useCart";
 import Shop from "./components/shop/Shop";
-import randomizeHomeArray from "./components/randomizeHomeArray";
+import { randomizeHomeArray } from "./components/randomizeHomeArray";
 import { useMemo } from "react";
 
 function App() {

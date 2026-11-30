@@ -9,27 +9,33 @@ import { createMemoryRouter, RouterProvider } from "react-router";
         useItemsFetching: vi.fn(),
     }))
 
-  vi.mock('./../src/components/useItemsFetching', () => ({
+    vi.mock('./../src/components/useItemsFetching', () => ({
         useItemsFetching: mockFetch.useItemsFetching,
     }));
 
-    vi.mock("./components/randomizeHomeArray", () => ({
-        randomizeHomeArray: vi.fn(() => [
-        { items: [{id: 1,
-                    title: "hello", 
-                    description: "aaa", 
-                    image: "#", 
-                    price: "3.15", 
-                    rating: {rate: 4.5}}],
-                error: false,
-                loading: false, },
-        ]),
+    const randomizeMock = vi.hoisted(() => ({
+        randomizeHomeArray: vi.fn(),
+    }));
+
+    vi.mock("./../src/components/randomizeHomeArray", () => ({
+        randomizeHomeArray: randomizeMock.randomizeHomeArray,
     }));
 
 
 
 
     describe("Checkout", () => {
+
+      randomizeMock.randomizeHomeArray.mockReturnValue(
+            [{
+                id: 1,
+                title: "hello",
+                description: "aaa",
+                image: "#",
+                price: "3.15",
+                rating: { rate: 4.5 },
+            }]
+        );
 
         mockFetch.useItemsFetching.mockReturnValue({
                 items: [{id: 1,

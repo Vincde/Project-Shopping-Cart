@@ -1,4 +1,4 @@
-export default function randomizeHomeArray(items) {
+export function randomizeHomeArray(items) {
     let homeArray = [];
     let exclude = [];
     if(items){

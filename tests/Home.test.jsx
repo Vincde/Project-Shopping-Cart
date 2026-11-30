@@ -21,21 +21,27 @@ import Home from "../src/components/home/Home";
         }
     ];
 
-    vi.mock("./components/randomizeHomeArray", () => ({
-        randomizeHomeArray: vi.fn(() => [
-        { items: [{id: 1,
-                    title: "hello", 
-                    description: "aaa", 
-                    image: "#", 
-                    price: "3.15", 
-                    rating: {rate: 4.5}}],
-                error: false,
-                loading: false, },
-        ]),
+    const randomizeMock = vi.hoisted(() => ({
+        randomizeHomeArray: vi.fn(),
+    }));
+
+    vi.mock("./../src/components/randomizeHomeArray", () => ({
+        randomizeHomeArray: randomizeMock.randomizeHomeArray,
     }));
 
 
     describe("Home Page", () => {
+
+        randomizeMock.randomizeHomeArray.mockReturnValue(
+            [{
+                id: 1,
+                title: "hello",
+                description: "aaa",
+                image: "#",
+                price: "3.15",
+                rating: { rate: 4.5 },
+            }]
+        );
 
     const router = createMemoryRouter(routes, {initialEntries:["/home"]});
 
