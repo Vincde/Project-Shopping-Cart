@@ -30,6 +30,8 @@ function App() {
         <p>Loading...</p>
       ) : error ? (
         <p>A network error was encountered</p>
+      ) : location === "" ?(
+        <Home items={ homeArray } handleAddItemToCart={handleAddItemToCart}></Home>
       ) : location === "home" ? (
         <Home items={ homeArray } handleAddItemToCart={handleAddItemToCart}></Home>
       ) : location === "cart" ? (

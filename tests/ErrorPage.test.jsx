@@ -35,7 +35,7 @@ import { createMemoryRouter, RouterProvider } from "react-router";
         );
     
     it("renders error page",async () => {
-        const router = createMemoryRouter(routes, {initialEntries:["/"]});
+        const router = createMemoryRouter(routes, {initialEntries:["/home/skdfhjweiuwh"]});
 
         mockFetch.useItemsFetching.mockReturnValue({
             items: [{id: 1,
@@ -58,7 +58,7 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 
 
     it("Click the link to go back -> sends user to home page", async () => {
-        const router = createMemoryRouter(routes, {initialEntries:["/"]});
+        const router = createMemoryRouter(routes, {initialEntries:["/home/sdlfjsiwehr"]});
 
         mockFetch.useItemsFetching.mockReturnValue({
             items: [{id: 1,
