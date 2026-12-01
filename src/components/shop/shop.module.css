@@ -160,6 +160,10 @@
     display:inline;
 }
 
+#numberOfItem{
+    font-size:1rem;
+}
+
 @media (max-width: 650px) {
     .itemDetails > div:last-of-type{
         display:block;
